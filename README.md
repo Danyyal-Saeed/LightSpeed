@@ -1,4 +1,4 @@
-# LightSpeed — ESP32 Optical Communication
+# LightSpeed 
 
 Built an optical communication prototype using two ESP32 boards, laser transmitters, and photodiode receivers. Developed C++ and Python Pong applications with USB serial interfaces for exchanging game data through the ESP32 nodes.
 
