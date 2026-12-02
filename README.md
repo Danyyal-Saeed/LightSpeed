@@ -1,4 +1,49 @@
-# LightSpeed 
+# LightSpeed
+
+I built LightSpeed to send Pong game data between two laptops using lasers and ESP32s. It includes C++ and Python versions of the game, plus a test mode that saves link measurements to CSV.
+
+## Run locally
+
+Open a terminal in the `game` folder.
+
+For Python:
+
+```powershell
+py -m pip install pygame-ce pyserial
+py game.py
+```
+
+For C++ on Windows, with MSYS2 installed:
+
+```powershell
+$env:Path = "C:\msys64\ucrt64\bin;$env:Path"
+g++ -std=c++17 -O2 -static -pthread Start.cpp -o Pong.exe -luser32 -lgdi32 -lopengl32
+.\Pong.exe
+```
+
+Use W/S for the left paddle and the arrow keys for the right paddle. R resets the game. First to nine wins.
+
+## Use the laser link
+
+Upload `src/main.cpp` to both ESP32s using PlatformIO. Connect one board to each laptop and aim each laser at the opposite receiver. Close any serial monitors before running the game.
+
+Start player B first:
+
+```powershell
+py game.py B COM5 1000
+```
+
+Then start player A:
+
+```powershell
+py game.py A COM6 1000
+```
+
+Replace the COM ports with your own. Both players use W/S. Player A handles the ball and score, while player B sends its paddle position back.
+
+The C++ version takes the same arguments after `.\Pong.exe`.
+
+Demo video coming soon.# LightSpeed 
 
 Built an optical communication prototype using two ESP32 boards, laser transmitters, and photodiode receivers. Developed C++ and Python Pong applications with USB serial interfaces for exchanging game data through the ESP32 nodes.
 
