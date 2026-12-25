@@ -2,7 +2,7 @@
 
 LightSpeed uses two ESP32 boards with laser transmitters and receivers to exchange Pong game data. It includes C++ and Python games, packet error checking, and a test mode that saves link measurements to CSV.
 
-Demo video coming soon.
+[Demo video on my portfolio](https://danyyalsportfollio.netlify.app)
 
 ## Files
 
